@@ -26,12 +26,13 @@ npm start
 
 ## Le pipeline (`github/workflows/ci-cd.yml`)
 
- Job & Rôle 
- ---  --- 
- `ci (22)` et `ci (24)`  Lint + tests avec un seuil de couverture de 80 % sur Node.js 22 et 24 L'artefact `appzip` est construit une seule fois (Node.js 24) 
- `deploy-staging`  Déploiement automatique sur le port 3001 avec un test de fumée et un test fonctionnel (création puis lecture d'une tâche) 
- `deploy-production`  Déploiement sur le port 3002 seulement après approbation Test de fumée en lecture seule 
- `release`  Création d'une release `v10<numéro du run>` après chaque mise en production 
+
+| Job | Rôle |
+| --- | --- |
+| `ci (22)` et `ci (24)` | Lint + tests avec un seuil de couverture de 80 %, sur Node.js 22 et 24. L'artefact `app.zip` est construit une seule fois (Node 24). |
+| `deploy-staging` | Déploiement automatique sur le port 3001, avec un test de fumée et un test fonctionnel (création puis lecture d'une tâche). |
+| `deploy-production` | Déploiement sur le port 3002, seulement après approbation. Test de fumée en lecture seule. |
+| `release` | Création d'une release `v1.0.<numéro du run>` après chaque mise en production. |
 
 Les déploiements tournent sur un runner auto-hébergé installé dans mon Codespace Ils ne se lancent que sur un push sur `main` (pas sur les pull requests)
 
@@ -61,17 +62,17 @@ Le workflow reconstruit le code de la release et le redéploie sur le port 3002
 
 ## Livraisons et incident
 
- Étape  Résultat 
- ---  --- 
- L1 – Filtre des tâches  PR #23 
- L2 – Statistiques  PR #26 
- L3 – Priorité des tâches  PR #28 (CI rouge puis verte après mise à jour des tests) 
- R1 – Workflow de rollback  PR #30 
- L4 – Cache des statistiques  PR #32 contenait un bug (statistiques figées) 
- R2 / R3 – Incident et rollback  Issue #33 retour à la version v1029
- R4 – Revert de L4  PR #34 
- L5 – Test de non-régression  PR #36 
- R5 – Post-mortem  Dans l'issue #33 
+| Étape | Résultat |
+| --- | --- |
+| L1 – Filtre des tâches | PR #23 |
+| L2 – Statistiques | PR #26 |
+| L3 – Priorité des tâches | PR #28 (CI rouge puis verte après mise à jour des tests) |
+| R1 – Workflow de rollback | PR #30 |
+| L4 – Cache des statistiques | PR #32, contenait un bug (statistiques figées) |
+| R2 / R3 – Incident et rollback | Issue #33, retour à la version v1.0.29 en 2 min 6 s |
+| R4 – Revert de L4 | PR #34 |
+| L5 – Test de non-régression | PR #36 |
+| R5 – Post-mortem | Dans l'issue #33 |
 
 ## Travail en solo
 
