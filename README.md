@@ -1,4 +1,4 @@
-![CI/CD](https://github.com/Weys230/DevSecOps-Project/actions/workflows/ci-cd..yml/badge.svg)
+![CI/CD](https://github.com/Weys230/DevSecOps-Project/actions/workflows/ci-cd.yml/badge.svg)
 
 # API de tâches livrée en continu – Projet DevOps
 
