@@ -4,7 +4,7 @@
 
 Projet réalisé dans le cadre du cours DevSecOps
 
-**Réalisé par :** Yanis 
+**Réalisé par :** Yanis Weys Parbotteea
 
 ## Le projet
 
