@@ -31,8 +31,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Tests
-        run: npm test
+      - name: Tests avec seuil de couverture
+        run: npm run test:coverage
 
       - name: Construire le paquet de déploiement
         if: matrix.node-version == 24
