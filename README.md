@@ -69,7 +69,7 @@ Le workflow reconstruit le code de la release et le redéploie sur le port 3002
 | L3 – Priorité des tâches | PR #28 (CI rouge puis verte après mise à jour des tests) |
 | R1 – Workflow de rollback | PR #30 |
 | L4 – Cache des statistiques | PR #32, contenait un bug (statistiques figées) |
-| R2 / R3 – Incident et rollback | Issue #33, retour à la version v1.0.29 en 2 min 6 s |
+| R2 / R3 – Incident et rollback | Issue #33, retour à la version v1.0.29 |
 | R4 – Revert de L4 | PR #34 |
 | L5 – Test de non-régression | PR #36 |
 | R5 – Post-mortem | Dans l'issue #33 |
