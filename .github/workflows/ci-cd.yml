@@ -84,6 +84,17 @@ jobs:
           cat "$APP_DIR/app.log"
           exit 1
 
+      - name: Test de fumée fonctionnel (staging uniquement)
+        run: |
+          code=$(curl -s -o /tmp/staging-post.json -w '%{http_code}' -X POST "http://localhost:$APP_PORT/tasks" \
+            -H 'Content-Type: application/json' -d '{"title":"Test de fumée"}')
+          echo "POST /tasks -> $code : $(cat /tmp/staging-post.json)"
+          if [ "$code" != "201" ]; then
+            echo "::error::POST /tasks a répondu $code au lieu de 201"
+            exit 1
+          fi
+          curl -fsS "http://localhost:$APP_PORT/tasks/1"
+
   deploy-production:
     needs: deploy-staging
     runs-on: self-hosted
